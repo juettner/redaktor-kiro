@@ -1,0 +1,26 @@
+{
+  "enabled": true,
+  "name": "Sync Docs on Code Change",
+  "description": "Monitors Java, TypeScript, JavaScript, Groovy test files, and configuration files. When changes are detected, asks the agent to update relevant documentation in README.md or /docs folder to reflect the code changes.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.java",
+      "*.ts",
+      "*.tsx",
+      "*.js",
+      "*.jsx",
+      "*.groovy",
+      "pom.xml",
+      "build.gradle",
+      "package.json",
+      "application.properties",
+      "application.yml"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A source file was just modified. Please review the changes and update the relevant documentation in README.md or the /docs folder if one exists. Focus on updating API documentation, configuration changes, new features, or architectural changes that affect how developers use or understand the codebase."
+  }
+}
