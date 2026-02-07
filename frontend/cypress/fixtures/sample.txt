@@ -1,0 +1,2 @@
+This is a text file, not a PDF.
+It should be rejected by the upload validation.
